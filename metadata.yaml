@@ -2,7 +2,7 @@ name: astrbot_plugin_yesno
 display_name: YES/NO 举牌表情
 desc: 用模板、红绿套娃或自定义 YES/NO 脚本生成透明举牌动图，支持 GIF、PNG 和 APNG。
 short_desc: 在聊天中制作会举牌的套娃表情包。
-version: v1.0.0
+version: v1.1.0
 author: Taropoi
 repo: https://github.com/guatswr/astrbot_plugin_yesno
 astrbot_version: ">=4.16"

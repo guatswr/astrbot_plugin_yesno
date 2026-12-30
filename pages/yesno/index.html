@@ -102,7 +102,7 @@ async function loadAsset(id) {
   return response.json()
 }
 Promise.all([loadAsset('yes-data'), loadAsset('no-data')])
-  .then(assets => startYesNo(assets, true))
+  .then(assets => startYesNo(assets))
   .catch(error => { document.getElementById('msg').textContent = error.message })
 </script>
 </html>

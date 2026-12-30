@@ -1,5 +1,5 @@
 // YES/NO by 0x03A6 · MIT · see LICENSE
-function startYesNo(original, interactive) {
+function startYesNo(original) {
 
 
 'use strict'
@@ -600,6 +600,5 @@ $('exports').ontoggle=moveGif
 moveGif();language()
 
 
-if (interactive) { update();requestAnimationFrame(frame) }
-else return { setCode, apngButton, get ready() { return ok }, setSave(fn) { save = fn } }
+update();requestAnimationFrame(frame)
 }

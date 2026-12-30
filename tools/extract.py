@@ -18,7 +18,7 @@ async function loadAsset(id) {
   return response.json()
 }
 Promise.all([loadAsset('yes-data'), loadAsset('no-data')])
-  .then(assets => startYesNo(assets, true))
+  .then(assets => startYesNo(assets))
   .catch(error => { document.getElementById('msg').textContent = error.message })
 </script>
 </html>
@@ -50,16 +50,10 @@ def extract(path):
     entry = "update();requestAnimationFrame(frame)"
     if script.count(entry) != 1:
         raise ValueError("Upstream entry point changed")
-    engine = script.replace(
-        entry,
-        "if (interactive) { "
-        + entry
-        + " }\nelse return { setCode, apngButton, get ready() { return ok }, setSave(fn) { save = fn } }",
-    )
     write(
         DEST / "engine.js",
-        "// YES/NO by 0x03A6 · MIT · see LICENSE\nfunction startYesNo(original, interactive) {\n"
-        + engine.rstrip()
+        "// YES/NO by 0x03A6 · MIT · see LICENSE\nfunction startYesNo(original) {\n"
+        + script.rstrip()
         + "\n}",
     )
     write(DEST / "index.html", html + LOADER)

@@ -9,7 +9,7 @@ from astrbot.api.message_components import Image
 from astrbot.api.star import Context, Star
 
 from .yesno.commands import ScriptError, parse
-from .yesno.render import BrowserError, Renderer
+from .yesno.render import Renderer
 
 
 def setting(config, key, default, low, high):
@@ -65,11 +65,11 @@ class YesNoPlugin(Star):
         return await asyncio.shield(self.pending[req])
 
     async def terminate(self):
+        self.renderer.stop.set()
         tasks = list(self.pending.values())
         for task in tasks:
             task.cancel()
         await asyncio.gather(*tasks, return_exceptions=True)
-        await self.renderer.close()
         self.cache.clear()
         self.cache_bytes = 0
 
@@ -90,7 +90,7 @@ class YesNoPlugin(Star):
             result = event.chain_result([Image.fromBytes(data)])
         except ScriptError as exc:
             result = event.plain_result(str(exc))
-        except (BrowserError, OSError, RuntimeError, ValueError):
+        except (OSError, RuntimeError, ValueError):
             logger.exception("YES/NO 表情生成失败")
             result = event.plain_result("表情生成失败，请稍后重试或联系管理员")
         yield result

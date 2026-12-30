@@ -2,20 +2,19 @@
 
 用 `/举牌 5` 生成「左右脑互搏」，或用 `/举牌 y(no)` 让举绿牌的表情举起另一个举红叉的表情。支持 16 个原版模板、自定义脚本和透明 GIF、PNG、APNG。
 
-移植自 [0x03A6/yesno](https://github.com/0x03A6/yesno/tree/a8cfef14be88c9cb6159dda2c4ad2224b1766a81)。聊天命令和 WebUI 编辑器共用从上游拆出的[绿勾动画](pages/yesno/yes.json)、[红叉动画](pages/yesno/no.json)及[渲染引擎](pages/yesno/engine.js)。运行时无需访问上游网站或调用大模型。
+移植自 [0x03A6/yesno](https://github.com/0x03A6/yesno/tree/a8cfef14be88c9cb6159dda2c4ad2224b1766a81)。聊天命令和 WebUI 编辑器共用[绿勾动画](pages/yesno/yes.json)和[红叉动画](pages/yesno/no.json)。插件在 Python 进程内从矢量数据生成每一帧，无需安装浏览器、启动外部服务或调用大模型。
 
 ## 安装
 
 1. 在 AstrBot 的插件管理中通过仓库地址安装 `https://github.com/guatswr/astrbot_plugin_yesno`。本地验证环境为 AstrBot 4.27.2 和 Python 3.12。
-2. 聊天生成图片需要 Chromium。插件会尝试 Playwright 的 Chromium、系统浏览器及 Chrome、Edge，也可在插件配置里填写 `browser_path`。如果服务器没有浏览器，在运行 AstrBot 的同一环境和账号下执行下面的安装命令。Docker 部署请在容器镜像内安装。
+2. 插件依赖 NumPy、Pillow 和 skia-python。若需手动安装，请在 AstrBot 的 Python 环境中进入插件目录并运行下方命令。
 3. 重载插件，发送 `/举牌 对`。支持插件页面的 AstrBot 版本还可以在 WebUI 打开 `yesno`，使用原版编辑器调试并导出动画。
 
 ```bash
 python -m pip install -r requirements.txt
-python -m playwright install chromium
 ```
 
-Linux 缺少浏览器系统库时，可将第二条改为 `python -m playwright install --with-deps chromium`。WebUI 的预览和下载由访问者的浏览器完成。
+从 v1.0 升级后，旧版浏览器路径配置不再使用。WebUI 保留原版编辑器，预览和下载在访问者的设备上完成。聊天命令独立运行。
 
 ## 命令
 
@@ -46,7 +45,7 @@ repeat(f, 4)(yes)
 /yesno overlay(yface, yhand(ysign), mirror(nhand(nsign)))
 ```
 
-完整语法和中英文模板可在插件页面查看。聊天中的脚本作为数据传入原版解释器，上限为 8000 个字符。聊天简写最多 16 层。
+完整语法和中英文模板可在插件页面查看。聊天脚本由专用的 [Python 解释器](yesno/language.py) 解析，上限为 8000 个字符。聊天简写最多 16 层。
 
 ## 配置与运行
 
@@ -59,19 +58,16 @@ repeat(f, 4)(yes)
 | `quality` | 2 | 2 高清缓存，0 逐层矢量重绘 |
 | `allow_script` | 开 | 关闭后聊天仍可使用模板、随机、简写 |
 | `cooldown` | 3 秒 | 0 至 300，0 关闭用户冷却 |
-| `browser_path` | 空 | 浏览器可执行文件的绝对路径 |
 
-这些设置控制聊天导出。WebUI 有单独的导出选项。为避免过多并发，插件最多同时渲染两个不同请求，相同请求共享结果。每次渲染使用独立的离线浏览器上下文，限时 90 秒。缓存上限为 64 项和 16 MiB。高帧率 APNG 可能超过平台发送上限，聊天推荐使用 GIF。
+这些设置控制聊天导出。WebUI 有单独的导出选项。插件最多同时渲染两个不同请求，相同请求共享结果。后台线程在渲染过程中检查 90 秒时限。成品内存缓存上限为 64 项和 16 MiB。高帧率 APNG 可能超过平台发送上限，聊天推荐使用 GIF。
 
 ## 验证与上游同步
 
-在插件根目录执行以下命令。对比工具会在同一浏览器里分别调用原网页和插件，逐字节比较 16 个模板的默认 GIF，以及初始脚本的 PNG 和 APNG。比较的是发送给平台前的文件，聊天平台可能再次转码。
+在插件根目录运行以下命令。第二条会重新渲染 19 个脚本，与仓库内的原版首帧比较。省略 `--max-visible-mae` 会要求像素完全相同。原生渲染和网页渲染在渐变、边缘取样和缓存缩放上存在细微差异，详见[对比结果](tests/README.md)和[逐帧记录](tests/frames.csv)。
 
 ```bash
 python -m unittest discover -s tests
-git clone https://github.com/0x03A6/yesno.git work/upstream
-git -C work/upstream checkout a8cfef14be88c9cb6159dda2c4ad2224b1766a81
-python tools/compare.py work/upstream/YES-NO.html
+python tools/compare.py tests/reference --formats png --max-visible-mae 0.05
 ```
 
 维护者可用 `python tools/extract.py work/upstream/YES-NO.html` 重新拆分已检查的上游文件。该操作会覆盖 `pages/yesno/` 中的页面、引擎、两份动画数据以及 `yesno/templates.json`。

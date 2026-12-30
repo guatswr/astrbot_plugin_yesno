@@ -59,11 +59,5 @@
     "description": "每位用户的生成间隔（秒，0 关闭）",
     "type": "int",
     "default": 3
-  },
-  "browser_path": {
-    "description": "Chromium、Chrome 或 Edge 可执行文件路径",
-    "type": "string",
-    "default": "",
-    "hint": "留空时自动查找本机浏览器。"
   }
 }

@@ -1,0 +1,204 @@
+[
+  {
+    "source": "arm = move(yhand(ysign), 0.59, -0.32)\npair = overlay(arm, halfturn(arm))\nvote = overlay(pair, rotate(pair, pi/3), rotate(pair, -pi/3))\noverlay(nface, spin(vote, 2))",
+    "options": {},
+    "view": [
+      -2.7437608711694543,
+      -2.7437608711694543,
+      2.7437608711694543,
+      2.7437608711694543
+    ]
+  },
+  {
+    "source": "p(t) = sin(pi*t+pi/2)\npos(x) = (x + abs(x))/2\npop(x) = 1-(1-x)*(1-x)*(1-x)\nshow(x) = scale(x, t => pop(pos(p(t))))\nside(x) = scale(x, t => pop(pos(-p(t))))\noverlay(show(yes), side(mirror(no)))",
+    "options": {},
+    "view": [
+      -1.8220004794832199,
+      -1.4598935095141767,
+      1.8393726637991614,
+      1.2156992731800196
+    ]
+  },
+  {
+    "source": "branch(x) = overlay(yface, move(yhand(yring(x)), 0.35, -0.12), mirror(move(nhand(nring(x)), 0.35, -0.12)))\ngrow(x) = branch(delay(x, 0.23))\nrepeat(grow, 3)(no)",
+    "options": {},
+    "view": [
+      -3.15512300604256,
+      -2.2259249309719564,
+      3.0078900526476575,
+      1.299237195561516
+    ]
+  },
+  {
+    "source": "reply(x) = y(mirror(delay(n(x), 0.22)))\nrepeat(reply, 4)(no)",
+    "options": {},
+    "view": [
+      -1.2244518684487418,
+      -1.5306217107372628,
+      1.8956472408722025,
+      1.299237195561516
+    ]
+  },
+  {
+    "source": "beat(t) = sin(pi*t)\na = rotate(move(yhand(ysign), 0.18, 0), t => 0.47*beat(t))\nb = mirror(rotate(move(nhand(nsign), 0.18, 0), t => -0.47*beat(t)))\noverlay(rotate(nface, t => 0.35*beat(t)), a, b)",
+    "options": {},
+    "view": [
+      -2.2098655248799224,
+      -1.9196092843798578,
+      2.2153136586430495,
+      1.6156282033566534
+    ]
+  },
+  {
+    "source": "ballot(k) = rotate(move(yhand(ysign), 0.59, -0.32), k*pi/3)\nwheel = overlay(ballot(0), ballot(1), ballot(2), ballot(3), ballot(4), rotate(move(nhand(nsign), 0.59, -0.32), -pi/3))\noverlay(yface, rotate(wheel, t => 2*pi*t - 1.8*sin(pi*t)))",
+    "options": {},
+    "view": [
+      -2.7397380533084803,
+      -2.736602328002296,
+      2.7397380533084803,
+      2.7121227195758477
+    ]
+  },
+  {
+    "source": "y(n(y(n(yes))))",
+    "options": {},
+    "view": [
+      -1.2244518684487418,
+      -1.5049371765894333,
+      2.3741976913523297,
+      1.299237195561516
+    ]
+  },
+  {
+    "source": "yes",
+    "options": {},
+    "view": [
+      -1.2244518684487418,
+      -1.496390789091374,
+      1.8956472408722025,
+      1.299237195561516
+    ]
+  },
+  {
+    "source": "no",
+    "options": {},
+    "view": [
+      -1.0824490432599858,
+      -1.465831924758906,
+      1.8417111847142167,
+      1.2781293749179934
+    ]
+  },
+  {
+    "source": "repeat(y, 9)(yes)",
+    "options": {},
+    "view": [
+      -1.2244518684487418,
+      -1.5426672855144377,
+      2.516006881332188,
+      1.299237195561516
+    ]
+  },
+  {
+    "source": "combine(ysign, yhand, ysign)",
+    "options": {},
+    "view": [
+      -1.2788757965715019,
+      -1.496390789091374,
+      1.8956472408722025,
+      1.2788757965715019
+    ]
+  },
+  {
+    "source": "overlay(yface, yhand(ysign), mirror(nhand(nsign)))",
+    "options": {},
+    "view": [
+      -1.8417111847142167,
+      -1.496390789091374,
+      1.8956472408722025,
+      1.299237195561516
+    ]
+  },
+  {
+    "source": "combine(nface, spin(yhand, 2), y(no))",
+    "options": {},
+    "view": [
+      -2.710379616291575,
+      -2.850361038290267,
+      2.7256587310548506,
+      2.670715882177395
+    ]
+  },
+  {
+    "source": "f(x) = y(delay(n(x), 0.18))\nrepeat(f, 4)(yes)",
+    "options": {},
+    "view": [
+      -1.2244518684487418,
+      -1.496390789091374,
+      2.4156159554378385,
+      1.299237195561516
+    ]
+  },
+  {
+    "source": "arm = rotate(yhand, t => sin(2*pi*t)/2)\nf = combine(nface, arm)\nf(yring(no))",
+    "options": {},
+    "view": [
+      -1.0824490432599858,
+      -2.0447587233475764,
+      2.235331848744574,
+      1.3307334762566658
+    ]
+  },
+  {
+    "source": "f = combine(_, nhand, nsign)\nf(ysign)",
+    "options": {},
+    "view": [
+      -1.2788757965715019,
+      -1.465831924758906,
+      1.8417111847142167,
+      1.2788757965715019
+    ]
+  },
+  {
+    "source": "(y . n . y)(no)",
+    "options": {},
+    "view": [
+      -1.2244518684487418,
+      -1.5049371765894333,
+      2.313066967973359,
+      1.299237195561516
+    ]
+  },
+  {
+    "source": "overlay(rotate(yes, t=>sin(pi*t)/3),move(mirror(no),-1,0))",
+    "options": {
+      "size": 256,
+      "period": 1,
+      "rate": 120,
+      "quality": 0,
+      "fps": 50
+    },
+    "view": [
+      -2.837351817658993,
+      -1.465831924758906,
+      2.0196059564145212,
+      1.4302831330522081
+    ]
+  },
+  {
+    "source": "a=scale(yes,.6); overlay(a,spin(a,1),delay(.15)(n(a)))",
+    "options": {
+      "size": 512,
+      "period": 1,
+      "fps": 25,
+      "quality": 2,
+      "rate": 60
+    },
+    "view": [
+      -1.2114537604735074,
+      -1.465831924758906,
+      1.8372221369829242,
+      1.238151654230228
+    ]
+  }
+]
