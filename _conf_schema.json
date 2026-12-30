@@ -50,6 +50,12 @@
     ],
     "default": "2"
   },
+  "auto_group_nesting": {
+    "description": "群聊免前缀套娃",
+    "type": "bool",
+    "default": false,
+    "hint": "群里直接发送 2–16 层中文套娃词即可生成 GIF，例如「对的对的对的不对不对不对」。仅匹配整条纯文字消息。"
+  },
   "allow_script": {
     "description": "允许聊天中使用自定义 YES/NO 脚本",
     "type": "bool",

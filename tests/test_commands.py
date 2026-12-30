@@ -1,6 +1,6 @@
 import unittest
 
-from yesno.commands import TEMPLATES, Request, ScriptError, parse
+from yesno.commands import TEMPLATES, Request, ScriptError, nesting, parse
 from yesno.render import options_for
 
 
@@ -43,6 +43,34 @@ class CommandTests(unittest.TestCase):
         for text in ("套娃", "套娃 对的不是", "套娃 不 对", "套娃 对的abc"):
             with self.assertRaises(ScriptError):
                 parse(text)
+
+    def test_automatic_group_phrases(self):
+        for phrase, short in [
+            ("对的对的对的不对不对不对", "yyynnn"),
+            ("对的，不对的！", "yn"),
+            ("对的对的", "yy"),
+            ("不对不对", "nn"),
+            ("错 对、错", "nyn"),
+            ("不对" * 16, "n" * 16),
+        ]:
+            with self.subTest(phrase=phrase):
+                self.assertEqual(nesting(phrase, automatic=True), parse(short).source)
+        for text in (
+            "",
+            "对",
+            "对的！",
+            "不对",
+            "错的",
+            "yyynnn",
+            "y对的",
+            "对的对的不对啊",
+            "他说对的对的",
+            "举牌 对对",
+            "y(no)",
+            "对的" * 17,
+        ):
+            with self.subTest(text=text):
+                self.assertIsNone(nesting(text, automatic=True))
 
     def test_multiline(self):
         code = "pair = y . n\nrepeat(pair, 3)(yes)"

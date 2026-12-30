@@ -58,19 +58,21 @@ def template(key):
     return key
 
 
-def nesting(text: str) -> str | None:
+def nesting(text: str, *, automatic: bool = False) -> str | None:
     """Read complete words from the outside in, without swallowing script syntax."""
     layers = []
     pos = 0
     while pos < len(text):
         match = LAYER.match(text, pos)
-        if not match:
+        if not match or (automatic and match[0].isascii()):
             return None
         layers.append("y" if match[0][0] in "yY对" else "n")
+        if automatic and len(layers) > 16:
+            return None
         pos = match.end()
         if separator := SEPARATOR.match(text, pos):
             pos = separator.end()
-    if not layers:
+    if not layers or (automatic and len(layers) < 2):
         return None
     if len(layers) > 16:
         raise ScriptError("套娃简写最多 16 层")
