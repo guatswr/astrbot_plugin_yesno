@@ -21,6 +21,29 @@ class CommandTests(unittest.TestCase):
         self.assertEqual(parse("APNG yny"), Request("y(n(yes))", "apng"))
         self.assertEqual(parse("gif 5"), parse("左右脑互搏"))
 
+    def test_spoken_nesting(self):
+        phrase = "对的对的对的不对不对不对"
+        self.assertEqual(parse(phrase), Request("y(y(y(n(n(no)))))", "gif"))
+        self.assertEqual(parse(phrase, False), parse("yyynnn"))
+        self.assertEqual(
+            parse("png 对的，对的 对的、不对不对不对！"), parse("png yyynnn")
+        )
+        self.assertEqual(parse("apng 不对的对错的"), parse("apng nyn"))
+        self.assertEqual(parse("对的不对对的"), parse("yny"))
+        self.assertEqual(parse("不对Y错的n"), parse("nynn"))
+        self.assertEqual(parse("不对的" * 16), parse("n" * 16))
+        with self.assertRaisesRegex(ScriptError, "16 层"):
+            parse("不对" * 17)
+
+    def test_template_priority(self):
+        self.assertEqual(parse("对的对的"), parse("8"))
+        self.assertEqual(parse("不对不对"), parse("9"))
+        self.assertEqual(parse("套娃 对的对的"), parse("yy"))
+        self.assertEqual(parse("套娃 不对不对", False), parse("nn"))
+        for text in ("套娃", "套娃 对的不是", "套娃 不 对", "套娃 对的abc"):
+            with self.assertRaises(ScriptError):
+                parse(text)
+
     def test_multiline(self):
         code = "pair = y . n\nrepeat(pair, 3)(yes)"
         self.assertEqual(parse(code), Request(code, "gif"))

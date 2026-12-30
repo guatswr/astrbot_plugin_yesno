@@ -15,9 +15,13 @@ TEMPLATES = json.loads(
     Path(__file__).with_name("templates.json").read_text(encoding="utf-8")
 )
 NAMES = list(TEMPLATES)
+LAYER = re.compile(r"不对的?|[对错]的?|[ynYN]")
+SEPARATOR = re.compile(r"[\s,，、。！!]+")
 HELP = """YES/NO · 举牌表情
 /举牌 对　或　/举牌 不对
-/举牌 yny　从外向内套娃
+/举牌 yny　或　/举牌 对错对
+/举牌 对的对的对的不对不对不对　从外到内六层
+/举牌 套娃 对的对的　强制按两层解析
 /举牌 随机　随机抽一款
 /举牌 模板　查看全部编号
 /举牌 5　或　/举牌 左右脑互搏
@@ -54,6 +58,28 @@ def template(key):
     return key
 
 
+def nesting(text: str) -> str | None:
+    """Read complete words from the outside in, without swallowing script syntax."""
+    layers = []
+    pos = 0
+    while pos < len(text):
+        match = LAYER.match(text, pos)
+        if not match:
+            return None
+        layers.append("y" if match[0][0] in "yY对" else "n")
+        pos = match.end()
+        if separator := SEPARATOR.match(text, pos):
+            pos = separator.end()
+    if not layers:
+        return None
+    if len(layers) > 16:
+        raise ScriptError("套娃简写最多 16 层")
+    source = "yes" if layers.pop() == "y" else "no"
+    for layer in reversed(layers):
+        source = f"{layer}({source})"
+    return source
+
+
 def parse(text, allow_script=True):
     text = text.strip()
     if len(text) > 8010:
@@ -79,29 +105,21 @@ def parse(text, allow_script=True):
 
     if text.lower() in ("随机", "random"):
         source = random.choice(list(TEMPLATES.values()))
+    elif text.startswith("套娃"):
+        source = nesting(text[2:].strip())
+        if source is None:
+            raise ScriptError("请按从外到内的顺序输入，例如 /举牌 套娃 对的不对对的")
+    # Keep the two original template names 对的对的 and 不对不对 unambiguous.
     elif text in TEMPLATES or text.isdigit():
         source = TEMPLATES[template(text)]
-    elif text.lower() in (
-        "对",
-        "正确",
-        "yes",
-        "✅",
-        "✔",
-        "不对",
-        "错",
-        "no",
-        "❌",
-        "✖",
-    ):
-        source = "yes" if text.lower() in ("对", "正确", "yes", "✅", "✔") else "no"
-    elif re.fullmatch("[ynYN对错]+", text):
-        if len(text) > 16:
-            raise ScriptError("套娃简写最多 16 层")
-        source = "yes" if text[-1] in "yY对" else "no"
-        for ch in reversed(text[:-1]):
-            source = ("y" if ch in "yY对" else "n") + f"({source})"
-    elif allow_script:
-        source = text
+    elif text.lower() in ("正确", "yes", "✅", "✔"):
+        source = "yes"
+    elif text.lower() in ("no", "❌", "✖"):
+        source = "no"
     else:
-        raise ScriptError("管理员已关闭自定义脚本，请使用 /举牌 模板")
+        source = nesting(text)
+        if source is None:
+            if not allow_script:
+                raise ScriptError("管理员已关闭自定义脚本，请使用 /举牌 模板")
+            source = text
     return Request(source, fmt)
