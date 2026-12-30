@@ -1,0 +1,18 @@
+{
+  "全票通过，除我以外": "arm = move(yhand(ysign), 0.59, -0.32)\npair = overlay(arm, halfturn(arm))\nvote = overlay(pair, rotate(pair, pi/3), rotate(pair, -pi/3))\noverlay(nface, spin(vote, 2))",
+  "立场非常坚定": "p(t) = sin(pi*t+pi/2)\npos(x) = (x + abs(x))/2\npop(x) = 1-(1-x)*(1-x)*(1-x)\nshow(x) = scale(x, t => pop(pos(p(t))))\nside(x) = scale(x, t => pop(pos(-p(t))))\noverlay(show(yes), side(mirror(no)))",
+  "开会之前只有一个人": "branch(x) = overlay(yface, move(yhand(yring(x)), 0.35, -0.12), mirror(move(nhand(nring(x)), 0.35, -0.12)))\ngrow(x) = branch(delay(x, 0.23))\nrepeat(grow, 3)(no)",
+  "你说得对，但我不同意": "reply(x) = y(mirror(delay(n(x), 0.22)))\nrepeat(reply, 4)(no)",
+  "左右脑互搏": "beat(t) = sin(pi*t)\na = rotate(move(yhand(ysign), 0.18, 0), t => 0.47*beat(t))\nb = mirror(rotate(move(nhand(nsign), 0.18, 0), t => -0.47*beat(t)))\noverlay(rotate(nface, t => 0.35*beat(t)), a, b)",
+  "最后一票否决": "ballot(k) = rotate(move(yhand(ysign), 0.59, -0.32), k*pi/3)\nwheel = overlay(ballot(0), ballot(1), ballot(2), ballot(3), ballot(4), rotate(move(nhand(nsign), 0.59, -0.32), -pi/3))\noverlay(yface, rotate(wheel, t => 2*pi*t - 1.8*sin(pi*t)))",
+  "红绿套娃": "y(n(y(n(yes))))",
+  "对的对的": "yes",
+  "不对不对": "no",
+  "全都对": "repeat(y, 9)(yes)",
+  "牌子举牌": "combine(ysign, yhand, ysign)",
+  "左右为难": "overlay(yface, yhand(ysign), mirror(nhand(nsign)))",
+  "绕脸一圈": "combine(nface, spin(yhand, 2), y(no))",
+  "延迟接力": "f(x) = y(delay(n(x), 0.18))\nrepeat(f, 4)(yes)",
+  "自定义手臂": "arm = rotate(yhand, t => sin(2*pi*t)/2)\nf = combine(nface, arm)\nf(yring(no))",
+  "柯里化": "f = combine(_, nhand, nsign)\nf(ysign)"
+}

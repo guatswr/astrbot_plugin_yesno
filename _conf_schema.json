@@ -1,0 +1,69 @@
+{
+  "size": {
+    "description": "图片边长（像素）",
+    "type": "string",
+    "options": [
+      "256",
+      "384",
+      "512"
+    ],
+    "default": "384"
+  },
+  "period": {
+    "description": "循环时长（秒）",
+    "type": "string",
+    "options": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "6"
+    ],
+    "default": "2"
+  },
+  "fps": {
+    "description": "GIF 帧率",
+    "type": "string",
+    "options": [
+      "10",
+      "20",
+      "25",
+      "50"
+    ],
+    "default": "20"
+  },
+  "rate": {
+    "description": "APNG 帧率",
+    "type": "string",
+    "options": [
+      "60",
+      "120"
+    ],
+    "default": "60"
+  },
+  "quality": {
+    "description": "渲染方式（2 高清缓存，0 逐层矢量重绘）",
+    "type": "string",
+    "options": [
+      "2",
+      "0"
+    ],
+    "default": "2"
+  },
+  "allow_script": {
+    "description": "允许聊天中使用自定义 YES/NO 脚本",
+    "type": "bool",
+    "default": true
+  },
+  "cooldown": {
+    "description": "每位用户的生成间隔（秒，0 关闭）",
+    "type": "int",
+    "default": 3
+  },
+  "browser_path": {
+    "description": "Chromium、Chrome 或 Edge 可执行文件路径",
+    "type": "string",
+    "default": "",
+    "hint": "留空时自动查找本机浏览器。"
+  }
+}

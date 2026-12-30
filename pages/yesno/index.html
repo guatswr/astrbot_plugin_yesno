@@ -1,0 +1,108 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YES/NO by 0x03A6</title>
+<style>
+*{box-sizing:border-box;border-radius:0}
+:root{--ink:#101010;--blue:#193bea;--rule:1.5px solid var(--ink);--mono:Consolas,"Courier New",monospace}
+body{margin:0;font:15px/1.5 Arial,Helvetica,sans-serif;color:var(--ink);background:white}
+main{max-width:1180px;margin:auto;padding:0 36px 64px}
+header,.row,summary,.bar,.status{display:flex;align-items:center;gap:10px}
+header{padding:26px 0 22px}
+h1,h2,h3,p,pre{margin:0}h1{font:1000 30px/1 Arial;letter-spacing:-2px}
+svg{background:var(--blue);width:60px;height:32px}
+.push{margin-left:auto}
+button,select{font:600 14px Arial;appearance:none;background:white;color:var(--ink);padding:10px 15px;border:var(--rule);cursor:pointer}
+button:hover,button.dark{background:var(--ink);color:white}button.dark:hover,.primary,button:hover.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+button:hover.primary{background:#001da9}button:disabled{opacity:.42;cursor:default}
+button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #638bff;outline-offset:2px}
+.stage{display:grid;grid-template-columns:1fr 1fr;border:2px solid}
+.stage>section{min-width:0;display:flex;flex-direction:column}
+.editor{background:#101010;color:#fff}
+.bar,.status{padding:12px 18px;font:700 12px/1.5 var(--mono);letter-spacing:1.2px;text-transform:uppercase}
+.bar{border-bottom:1px solid #aaa}
+.editor .bar{border-color:#444}
+.bar button{font:500 13px var(--mono);padding:0;background:none;border:none;color:inherit;text-decoration:underline;text-underline-offset:3px}
+.bar button:hover{color:#b4c2ff}
+.editor .status{color:#c1ccff;border-top:1px solid #444;letter-spacing:0;text-transform:none;overflow-wrap:anywhere;font:14px/1.5 var(--mono)}
+.status.error{background:#ffdbd8;color:#8e1107}
+.code{display:flex;flex:1;position:relative;min-height:240px}
+textarea,#lines{font:16px/1.7 var(--mono);padding:20px 0;white-space:pre;margin:0}
+#lines{position:absolute;left:0;top:0;bottom:0;width:44px;text-align:right;padding-right:12px;color:#aaa;overflow:hidden;user-select:none;pointer-events:none;border-right:1px solid #373737}
+textarea{position:absolute;inset:0 0 0 44px;width:calc(100% - 44px);height:100%;border:0;outline:none;resize:none;color:white;background:transparent;caret-color:#88aeff;tab-size:2;padding-inline:14px;scrollbar-color:#777 #151515}
+textarea:focus{box-shadow:inset 3px 0 var(--blue)}
+canvas{display:block;width:min(100%,390px);margin:auto}
+.live{color:var(--blue)}.live:before{content:'■ ';font-size:14px}
+details{border:var(--rule);margin-top:18px}
+summary{padding:16px 20px;cursor:pointer;font-size:22px;font-weight:bold;letter-spacing:-.8px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';margin-left:auto;font:24px var(--mono)}
+details[open]>summary:after{content:'−'}
+summary:hover{color:var(--blue)}
+.export{border-top:0;margin-top:0;border-width:2px}
+.export summary{font-size:17px;letter-spacing:-.3px;background:#f2f3f6;padding:12px 18px}
+.settings{display:flex;flex-wrap:wrap;gap:16px;padding:18px;align-items:end;border-top:var(--rule)}
+label{flex:1;font:bold 12px var(--mono);white-space:nowrap;display:grid;gap:7px}
+select{appearance:auto;width:100%;padding:9px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;padding:0 18px 18px}
+.intro{display:flex;align-items:center;gap:16px;border-top:var(--rule);padding:16px 20px}
+.intro button{flex-shrink:0}
+#manual{padding:0 20px 24px}
+h3{font-size:16px;letter-spacing:-.2px}
+#manual h3{color:var(--blue);border-bottom:2px solid #101010;padding:18px 0 6px}
+.entry{display:grid;grid-template-columns:30% 1fr;gap:14px;padding:8px 0;border-bottom:1px solid #ddd}
+code,pre{font:14px/1.55 var(--mono);overflow-wrap:anywhere;white-space:pre-wrap}
+code{font-weight:bold}
+#templates{display:grid;grid-template-columns:1fr 1fr;border-top:var(--rule)}
+article{padding:18px;min-width:0;border-bottom:1px solid #aaa}
+article:nth-child(odd){border-right:1px solid #aaa}
+article button{padding:6px 10px;font-size:13px}
+article pre{margin-top:12px;padding:13px;background:#f2f3f6}
+#notice{font:13px var(--mono);color:var(--blue)}
+@media(max-width:760px){main{padding:0 12px 32px}header{gap:6px;padding:16px 0}h1{font-size:22px}svg{width:41px;height:24px}button{padding:9px 10px;font-size:13px}.stage,#templates,.entry{grid-template-columns:1fr}.entry{gap:3px}.code{min-height:185px}canvas{width:min(100%,280px)}.bar,.status{padding:9px 12px}.intro{align-items:start;flex-direction:column}.intro button{margin:0}article:nth-child(odd){border-right:none}summary{font-size:20px}.actions button{flex:1}#manual{padding:0 14px 14px}}
+
+#manual{padding:0 20px 12px}
+#manual details{border:none;border-top:1px solid #111;margin:0}
+#manual summary{font-size:16px;letter-spacing:0;padding:12px 0}
+#manual summary:after{font-size:20px}
+#manual details[open] summary{color:var(--blue)}
+#manual details[open]{padding-bottom:10px}
+#manual .entry:last-child{border-bottom:0}
+#dock{position:relative}
+.export summary{min-height:58px}
+#quick{position:absolute;left:12px;top:10px}
+#exports:not([open]) #exportLabel{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#gif{background:var(--blue);border-color:var(--blue);color:white}
+#gif:hover{background:#001da9}
+:lang(zh-CN) summary{letter-spacing:0}
+:lang(zh-CN) .bar{letter-spacing:0}
+#lang{border:0;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:540px){header{flex-wrap:wrap;gap:5px}header button{font-size:12px;padding:8px 6px}header svg{width:32px}header h1{font-size:19px}#manual{padding:0 12px 10px}.export summary{min-height:58px}}
+@media(max-width:370px){header svg{display:none}}
+</style>
+<main><header><svg viewBox="0 0 60 32" aria-hidden="true"><path d="M6 16l7 7L25 9M36 9l15 15M51 9L36 24" stroke="white" stroke-width="4" fill="none"/></svg><h1>YES/NO</h1><button id=lang class=push>English</button><button id=openBtn>Open script</button><input type=file id=file accept=".txt,.yesno" hidden><button id=save class=dark>Save script</button></header>
+<div class=stage><section class=editor><div class=bar>Script<button class=push id=copyCode>Copy</button></div>
+<div class=code><pre id=lines aria-hidden=true>1</pre><textarea id=src spellcheck=false wrap=off aria-label="Script editor" autocomplete=off autocapitalize=off>(y . n . y)(no)</textarea></div><div id=msg class=status role=status></div></section>
+<section><div class=bar>Preview<span class="push live" id=loop>Loop</span></div><canvas id=cv width=800 height=800 aria-label="Animated sticker preview"></canvas></section></div>
+<div id=dock><details class=export id=exports><summary><span id=exportLabel>Export settings</span></summary>
+<div class=settings>
+<label>Size<select id=size><option value=256>256 px</option><option value=384 selected>384 px</option><option value=512>512 px</option></select></label>
+<label>Loop length<select id=period><option value=1>1 s</option><option value=2 selected>2 s</option><option value=3>3 s</option><option value=4>4 s</option><option value=6>6 s</option></select></label>
+<label>Rendering<select id=quality><option value=2>High quality cache</option><option value=0>Vector redraw</option></select></label>
+<label>APNG<select id=rate><option value=60>60 fps</option><option value=120>120 fps</option></select></label>
+<label>GIF<select id=fps><option value=10>10 fps</option><option value=20 selected>20 fps</option><option value=25>25 fps</option><option value=50>50 fps</option></select></label></div>
+<div class=actions><button id=png>PNG snapshot</button><button id=gif>Export GIF</button><span id=notice role=status></span></div></details><div id=quick></div></div>
+<details open id=docs><summary>Language manual</summary><div class=intro><p>Copy the full reference into an LLM to generate a script, or look up a function below.</p><button id=copyManual class="push dark">Copy manual</button></div><div id=manual></div></details>
+<details open id=examplesList><summary>Templates</summary><div id=templates></div></details><footer style="margin-top:22px;text-align:right;font:700 14px var(--mono)">by 0x03A6</footer></main>
+
+<link id="yes-data" rel="alternate" type="application/json" href="./yes.json">
+<link id="no-data" rel="alternate" type="application/json" href="./no.json">
+<script src="./engine.js"></script>
+<script>
+async function loadAsset(id) {
+  const response = await fetch(document.getElementById(id).href)
+  if (!response.ok) throw Error('无法加载表情素材，请刷新页面')
+  return response.json()
+}
+Promise.all([loadAsset('yes-data'), loadAsset('no-data')])
+  .then(assets => startYesNo(assets, true))
+  .catch(error => { document.getElementById('msg').textContent = error.message })
+</script>
+</html>
